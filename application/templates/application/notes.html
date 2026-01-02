@@ -1,0 +1,19 @@
+{% extends 'application/base.html' %}
+
+{% block title %}My Notes{% endblock %}
+
+{% block content %}
+    <a href="{% url 'notes:add_note' %}">Add Note</a>
+    <hr>
+
+    {% for note in notes %}
+        <h3>{{ note.title }}</h3>
+        <p>{{ note.content }}</p>
+
+        <a href="{% url 'notes:edit_note' note.id %}">Edit</a> |
+        <a href="{% url 'notes:delete_note' note.id %}">Delete</a>
+        <hr>
+    {% empty %}
+        <p>No notes available.</p>
+    {% endfor %}
+{% endblock %}

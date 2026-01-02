@@ -1,0 +1,14 @@
+{% extends 'application/base.html' %}
+
+{% block title %}Edit Note{% endblock %}
+
+{% block content %}
+<form method="POST">
+    {% csrf_token %}
+    <input type="text" name="title" value="{{ note.title }}" required><br><br>
+    <textarea name="content" required>{{ note.content }}</textarea><br><br>
+    <button type="submit">Update</button>
+</form>
+
+<a href="{% url 'notes:note_list' %}">Back</a>
+{% endblock %}
